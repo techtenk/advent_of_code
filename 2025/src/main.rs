@@ -1,23 +1,55 @@
 
 mod days;
 mod utils;
+use std::env::args;
+
 use crate::days::one::*;
 use crate::days::two::solve as solve_day2;
 use crate::days::three::solve as solve_day3;
+use crate::days::four::solve as solve_day4;
 use crate::utils::*;
+
+#[derive(Clone, Copy)]
+struct Day {
+    number: i8,
+    solve: fn(bool, Part) -> String
+}
 
 
 fn main() {
-    // let solution1 = solve(false, Part::ONE);
-    // println!("Day 1 - part 1: {}", solution1);
+    let mut days: Vec<Day> = Vec::new();
+    days.push(Day {
+        number: 1,
+        solve
+    });
 
-    // let solution2 = solve(false, Part::TWO);
-    // println!("Day 1 - part 2: {}", solution2);
+    days.push(Day {
+        number: 2,
+        solve: solve_day2,
+    });
 
-    // println!("Day 2 - part 1: {}", solve_day2(false, Part::ONE));
+    days.push(Day {
+        number: 3,
+        solve: solve_day3,
+    });
+    
+    days.push(Day {
+        number: 4,
+        solve: solve_day4,
+    });
 
-    // println!("Day 2 - part 2: {}", solve_day2(false, Part::TWO));
 
-    println!("Day 3 - part 2: {}", solve_day3(false, Part::ONE));
-    println!("Day 3 - part 2: {}", solve_day3(false, Part::TWO));
+    let mut puzzles_to_run: Vec<Day> = Vec::new();
+    if args().any(|arg| arg.eq("--all")) {
+        puzzles_to_run = days.clone();
+    } else {
+        puzzles_to_run.push(days.pop().unwrap());
+    }
+
+    let test = args().any(|arg| arg.eq("--test"));
+    for puzzle in puzzles_to_run {
+        println!("Day {} part 1: {}", puzzle.number, (puzzle.solve)(test, Part::ONE));
+        println!("Day {} part 2: {}", puzzle.number, (puzzle.solve)(test, Part::TWO));
+    }
+
 }
