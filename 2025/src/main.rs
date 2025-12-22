@@ -38,6 +38,11 @@ fn main() {
         solve: solve_day4,
     });
 
+    days.push(Day {
+        number: 5,
+        solve: days::five::solve,
+    });
+
 
     let mut puzzles_to_run: Vec<Day> = Vec::new();
     if args().any(|arg| arg.eq("--all")) {
